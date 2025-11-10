@@ -1,12 +1,4 @@
-const professores = require("../professores");
-
-exports.getProfessores = (req, res) => {
-  res.json(professores);
-};
-
-// src/controllers/pController.js
-
-let professores = require("../../data/professores"); // Importa e mantém a referência aos dados
+let professores = require("../data/professores"); // Importa e mantém a referência aos dados
 
 // Helper para encontrar o índice do professor
 const findProfessorIndex = (id) => professores.findIndex((p) => p.id === id);
@@ -20,11 +12,11 @@ exports.listarTodos = (req, res) => {
 exports.getProfessorById = (req, res) => {
   const professorId = req.params.id;
   console.log(professorId);
-  const professores = professores.find((p) => p.id == professorId);
-  if (!professores) {
+  const professorEncontrado = professores.find((p) => p.id === professorId);
+  if (!professorEncontrado) {
     return res.status(404).json({ mensagem: "Professor não encontrado" });
   }
-  res.json(professores);
+  res.json(professorEncontrado);
 };
 
 // 3. Listar todas as turmas de um professor (GET /professores/:id/turmas)
